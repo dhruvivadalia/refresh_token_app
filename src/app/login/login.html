@@ -1,0 +1,48 @@
+<div class="login-container">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="form-floating mb-3"> <img
+        src="https://everestinstruments.in/wp-content/uploads/2023/09/Everest-logo-final.svg"
+        alt="Everest Instruments Logo" class="logo-img" />
+    </div>
+    <!-- Welcome -->
+    <div class="form-floating mb-3">
+      <h5>User Login</h5>
+    </div>
+    <!-- Phone Field -->
+    <div class="form-floating mb-3">
+      <input type="text" class="form-control" [maxlength]="10" id="user_Phone" formControlName="user_Phone"
+        placeholder="Enter your phone"
+        [class.is-invalid]="loginForm.get('user_Phone')?.invalid && loginForm.get('user_Phone')?.touched" />
+      <label for="user_Phone">Phone</label>
+
+      @if (loginForm.get('user_Phone')?.invalid && loginForm.get('user_Phone')?.touched) {
+      <div class="invalid-feedback">
+        @if (loginForm.get('user_Phone')?.errors?.['required']) {
+        <div>Phone Number is required.</div>
+        } @if (loginForm.get('user_Phone')?.errors?.['pattern']) {
+        <div>Phone Number must be numbers only.</div>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Password Field -->
+    <div class="form-floating mb-3">
+      <input type="password" class="form-control" id="user_Password" formControlName="user_Password"
+        placeholder="Enter your password"
+        [class.is-invalid]="loginForm.get('user_Password')?.invalid && loginForm.get('user_Password')?.touched" />
+      <label for="user_Password">Password</label>
+
+      @if (loginForm.get('user_Password')?.invalid && loginForm.get('user_Password')?.touched) {
+      <div class="invalid-feedback">
+        @if (loginForm.get('user_Password')?.errors?.['required']) {
+        <div>Password is required.</div>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>

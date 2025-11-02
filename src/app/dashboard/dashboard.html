@@ -1,0 +1,37 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm px-3 sticky-top">
+    <div class="container-fluid">
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/dashboard">
+            <img src="https://everestinstruments.in/wp-content/uploads/2023/09/Everest-logo-final.svg"
+                alt="Everest Instruments Logo" class="logo-img me-2" />
+        </a>
+
+        <!-- User Menu -->
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle fs-4"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item text-danger" (click)="logout()">Logout</a></li>
+                </ul>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+<input type="text">
+<!-- Sidebar / Offcanvas -->
+<div class="offcanvas offcanvas-start custom-offcanvas" tabindex="-1" id="sideMenu">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold text-primary">
+            <a href="/dashboard" class="text-decoration-none text-primary">
+
+            </a>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+</div>
